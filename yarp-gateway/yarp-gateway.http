@@ -1,0 +1,6 @@
+@yarp_gateway_HostAddress = http://localhost:5255
+
+GET {{yarp_gateway_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
