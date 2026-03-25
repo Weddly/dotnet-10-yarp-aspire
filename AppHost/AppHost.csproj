@@ -1,0 +1,18 @@
+<Project Sdk="Aspire.AppHost.Sdk/13.2.0">
+
+  <ItemGroup>
+    <ProjectReference Include="..\products-api\products-api.csproj" />
+    <ProjectReference Include="..\stocks-api\stocks-api.csproj" />
+    <ProjectReference Include="..\users-api\users-api.csproj" />
+    <ProjectReference Include="..\yarp-gateway\yarp-gateway.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <UserSecretsId>661399d9-6398-40b7-a700-42bb7c7a2b41</UserSecretsId>
+  </PropertyGroup>
+
+</Project>

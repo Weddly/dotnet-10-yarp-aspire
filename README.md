@@ -21,6 +21,57 @@ When a client sends a request to http://localhost/products/123, YARP forwards it
 - Requests to http://localhost/stocks/456 route to the Stocks Service
 - Requests to http://localhost/users/789 route to the Users Service
 
+#### Basic orchestration with multiple terminals:
+
 ```
 .\run-all.ps1
 ```
+
+#### Modern orchestration with Aspire:
+
+Install Aspire Templates
+
+```
+dotnet new install Aspire.ProjectTemplates
+```
+
+Create Aspire AppHost
+
+```
+dotnet new aspire-apphost -n AppHost
+```
+
+The Aspire AppHost is the orchestration project in a distributed application built with Microsoft Aspire. It is a code-first control plane where developers define their application's architecture, services, and their relationships using C# or TypeScript, instead of managing scattered configuration files
+
+Add the projects to AppHost solution
+
+```
+dotnet add AppHost/AppHost.csproj reference products-api/products-api.csproj
+dotnet add AppHost/AppHost.csproj reference stocks-api/stocks-api.csproj
+dotnet add AppHost/AppHost.csproj reference users-api/users-api.csproj
+dotnet add AppHost/AppHost.csproj reference yarp-gateway/yarp-gateway.csproj
+```
+
+Run the AppHost
+
+```
+dotnet run --project AppHost
+```
+
+Now you can access the Aspire Dashboard on the configured AppHost applicationUrl and manage the automaticaly running APIs and gateway.
+
+### Load Balancing
+
+When your application scales, you may need to run multiple instances of the same service to handle increased traffic. Load balancing spreads incoming requests across these service instances to ensure no single instance becomes overwhelmed.
+
+YARP provides built-in load balancing strategies that automatically distribute traffic across multiple destinations within a cluster.
+
+##### Load Balancing Strategies
+
+YARP supports several load balancing policies:
+
+- _PowerOfTwoChoices_ (default) - picks two random destinations and chooses the one with fewer active requests
+- _RoundRobin_ - spreads requests evenly across all destinations in sequence
+- _Random_ - randomly selects a destination for each request
+- _FirstAlphabetical_ - always picks the first destination alphabetically (useful for testing)
+- _LeastRequests_ - routes to the destination with the fewest active requests
