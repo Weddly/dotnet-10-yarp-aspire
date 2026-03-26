@@ -2,11 +2,13 @@ This is a project to explore the use o YARP as a Proxy in .NET 10.
 
 # Steps of creation
 
+### Install YARP
+
 ```
 dotnet add package Yarp.ReverseProxy
 ```
 
-### Configuration of appsettings.json
+#### Configuration of appsettings.json
 
 - **Routes** define how incoming requests are matched and which cluster handles them
 - **Match.Path** uses pattern matching - {\*\*catch-all} captures everything after /products/
@@ -15,7 +17,7 @@ dotnet add package Yarp.ReverseProxy
 
 When a client sends a request to http://localhost/products/123, YARP forwards it to http://localhost:5001/products/123.
 
-### Multiple API orchestration
+#### Multiple API orchestration
 
 - Requests to http://localhost/shipments/123 route to the Shipments Service
 - Requests to http://localhost/stocks/456 route to the Stocks Service
@@ -26,6 +28,8 @@ When a client sends a request to http://localhost/products/123, YARP forwards it
 ```
 .\run-all.ps1
 ```
+
+---
 
 #### Modern orchestration with Aspire:
 
@@ -59,6 +63,8 @@ dotnet run --project AppHost
 ```
 
 Now you can access the Aspire Dashboard on the configured AppHost applicationUrl and manage the automaticaly running APIs and gateway.
+
+---
 
 ### Load Balancing
 
@@ -95,3 +101,32 @@ dotnet add package Microsoft.Extensions.Diagnostics.HealthChecks
 
 - Policy - what triggers marking as unhealthy (transport failures like connection errors)
 - ReactivationPeriod - how long to wait before trying an unhealthy destination again (1 minute)
+
+---
+
+### Centralized Authentication and Authorization
+
+In a microservices architecture, handling authentication and authorization at the API Gateway level simplifies security management. Instead of implementing authentication in every backend service, you validate tokens once at the gateway and forward authenticated requests to backend services.
+
+This approach provides several benefits:
+
+- Backend services do not need to validate tokens themselves
+- You can enforce consistent security policies across all services
+- Token validation happens once, reducing overhead
+- Backend services receive authenticated user information through headers
+
+##### JWT Token Validation at Gateway Level
+
+```
+dotnet add package Microsoft.AspNetCore.Authentication.JwtBearer
+```
+
+The `AuthorizationPolicy: "default"` setting requires authentication for these routes. Requests without a valid JWT token receive a 401 Unauthorized response.
+
+Another option is `AuthorizationPolicy: anonymous`. This allows unauthenticated requests to these routes.
+
+You can also configure custom Authorization policies at the gateway level (that we use for `stocks-cluster`).
+
+---
+
+[Source](https://antondevtips.com/blog/yarp-as-api-gateway-in-dotnet?utm_campaign=YARP+as+API+Gateway+in+.NET%3A+7+Real-World+Scenarios+You+Should+Know+-+20901572&utm_medium=email&utm_source=convertkit#centralized-authentication-and-authorization)
