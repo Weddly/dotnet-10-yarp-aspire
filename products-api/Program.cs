@@ -1,5 +1,3 @@
-using System.IO.Pipelines;
-
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
@@ -16,7 +14,9 @@ if (app.Environment.IsDevelopment())
 
 app.MapGet("/products/{id:int}", (int id) =>
 {
-    return Results.Ok(new { Id = id, Name = "Test Product" });
+    return Results.Ok(new { Id = id, Name = "Test Product", Instance = Environment.ProcessId });
 });
+
+app.MapGet("/health", () => Results.Ok(new { status = "Healthy", Instance = Environment.ProcessId }));
 
 app.Run();

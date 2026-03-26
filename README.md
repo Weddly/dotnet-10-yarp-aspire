@@ -66,7 +66,7 @@ When your application scales, you may need to run multiple instances of the same
 
 YARP provides built-in load balancing strategies that automatically distribute traffic across multiple destinations within a cluster.
 
-##### Load Balancing Strategies
+##### Load Balancing Strategies (YARP)
 
 YARP supports several load balancing policies:
 
@@ -75,3 +75,23 @@ YARP supports several load balancing policies:
 - _Random_ - randomly selects a destination for each request
 - _FirstAlphabetical_ - always picks the first destination alphabetically (useful for testing)
 - _LeastRequests_ - routes to the destination with the fewest active requests
+
+##### HealthChecks
+
+For route traffic only to healthy instances. If an instance fails its health check, YARP automatically stops sending requests to it until it recovers.
+
+```
+dotnet add package Microsoft.Extensions.Diagnostics.HealthChecks
+```
+
+**Active Health Checks** periodically send requests to the /health endpoint of each destination:
+
+- Interval - how often to check (every 10 seconds)
+- Timeout - how long to wait for a response (5 seconds)
+- Policy - when to mark a destination as unhealthy (after consecutive failures)
+- Path - the health check endpoint on the backend service
+
+**Passive Health Checks** monitor actual traffic and mark destinations as unhealthy based on real request failures:
+
+- Policy - what triggers marking as unhealthy (transport failures like connection errors)
+- ReactivationPeriod - how long to wait before trying an unhealthy destination again (1 minute)
