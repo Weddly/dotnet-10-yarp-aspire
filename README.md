@@ -129,4 +129,19 @@ You can also configure custom Authorization policies at the gateway level (that 
 
 ---
 
+### Backend-For-Frontend (BFF) Gateway
+
+The Backend-For-Frontend pattern creates specialized API gateways for different client types. Mobile apps, web applications, and third-party integrations often need different data formats, aggregation levels, and performance characteristics.
+
+Instead of forcing all clients to use the same API, you create tailored endpoints that serve each client's specific needs.
+
+Why Use BFF Pattern:
+
+- Mobile apps need smaller payloads and fewer round trips
+- Web applications can handle larger responses and more complex data
+- Different clients need different authentication mechanisms
+- You can optimize responses for each platform without affecting others
+
+---
+
 [Source](https://antondevtips.com/blog/yarp-as-api-gateway-in-dotnet?utm_campaign=YARP+as+API+Gateway+in+.NET%3A+7+Real-World+Scenarios+You+Should+Know+-+20901572&utm_medium=email&utm_source=convertkit#centralized-authentication-and-authorization)
