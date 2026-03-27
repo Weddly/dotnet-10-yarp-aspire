@@ -7,4 +7,8 @@
     <RootNamespace>stocks_api</RootNamespace>
   </PropertyGroup>
 
+  <ItemGroup>
+    <PackageReference Include="Asp.Versioning.Http" Version="8.1.1" />
+  </ItemGroup>
+
 </Project>

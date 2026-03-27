@@ -144,4 +144,21 @@ Why Use BFF Pattern:
 
 ---
 
+### Request Routing, Path Rewriting and Versioning
+
+Path rewriting allows you to transform incoming request URLs before forwarding them to backend services.
+This is useful when:
+
+- Your public API structure differs from your internal service structure
+- You need to support multiple API versions
+- You want to expose different endpoints to different clients (A/B testing)
+
+YARP provides transformation capabilities that let you modify paths, query strings, and headers.
+
+##### ASP.NET API Versioning (formerly Microsoft.AspNetCore.Mvc.Versioning)
+
+```
+dotnet add package Asp.Versioning.Http
+```
+
 [Source](https://antondevtips.com/blog/yarp-as-api-gateway-in-dotnet?utm_campaign=YARP+as+API+Gateway+in+.NET%3A+7+Real-World+Scenarios+You+Should+Know+-+20901572&utm_medium=email&utm_source=convertkit#centralized-authentication-and-authorization)
