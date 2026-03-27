@@ -1,4 +1,4 @@
-This is a project to explore the use o YARP as a Proxy in .NET 10.
+This is a project to explore the use o YARP based on AntonDevTips article.
 
 # Steps of creation
 
@@ -160,5 +160,17 @@ YARP provides transformation capabilities that let you modify paths, query strin
 ```
 dotnet add package Asp.Versioning.Http
 ```
+
+---
+
+### Traffic Shaping and Rate Limiting
+
+Rate limiting protects your backend services from being overwhelmed by too many requests. Without rate limiting, a single client can consume all available resources, causing service degradation or outages for other users.
+
+YARP does not include built-in rate limiting, but you can integrate ASP.NET Core's rate limiting middleware to control traffic at the gateway level.
+
+ASP.NET Core 7.0 and later includes built-in rate limiting middleware.
+
+---
 
 [Source](https://antondevtips.com/blog/yarp-as-api-gateway-in-dotnet?utm_campaign=YARP+as+API+Gateway+in+.NET%3A+7+Real-World+Scenarios+You+Should+Know+-+20901572&utm_medium=email&utm_source=convertkit#centralized-authentication-and-authorization)
