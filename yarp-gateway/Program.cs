@@ -4,6 +4,12 @@ using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.IdentityModel.Tokens;
 using System.Text;
 using System.Threading.RateLimiting;
+using Serilog;
+using OpenTelemetry.Resources;
+using OpenTelemetry.Trace;
+using System.Diagnostics;
+using Serilog.Context;
+using Microsoft.AspNetCore.Http.Timeouts;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -55,12 +61,57 @@ builder.Services.AddRateLimiter(options =>
 builder.Services.AddReverseProxy()
         .LoadFromConfig(builder.Configuration.GetSection("ReverseProxy"));
 
+
+// Add OpenTelemetry
+builder.Services
+        .AddOpenTelemetry()
+        .ConfigureResource(resource => resource.AddService("YARP"))
+        .WithTracing(tracing =>
+        {
+            tracing
+                .AddAspNetCoreInstrumentation()
+                .AddHttpClientInstrumentation()
+                .AddSource("YARP.ReverseProxy");
+        });
+
+builder.Services.AddRequestTimeouts(options =>
+{
+    options.DefaultPolicy = new RequestTimeoutPolicy
+    {
+        Timeout = TimeSpan.FromSeconds(10)
+    };
+});
+
+
+// Add Serilog
+builder.Host.UseSerilog((context, loggerConfig) =>
+    loggerConfig.ReadFrom.Configuration(context.Configuration));
+
+
 var app = builder.Build();
 
 app.UseAuthentication();
 app.UseAuthorization();
 
-// Map YARP routes
-app.MapReverseProxy();
+app.UseMiddleware<LogContextTraceLoggingMiddleware>(); // trace ID to track requests across services
 
-app.Run();
+app.UseSerilogRequestLogging(); // Serilog HTTP request and response logging
+
+app.UseRequestTimeouts(); //  YARP timeout handling
+
+// Map YARP routes
+app.MapReverseProxy(); // reverse proxy
+
+await app.RunAsync();
+internal sealed class LogContextTraceLoggingMiddleware(RequestDelegate next)
+{
+    public async Task Invoke(HttpContext context)
+    {
+        var traceId = Activity.Current?.TraceId.ToString();
+
+        using (LogContext.PushProperty("TraceId", traceId))
+        {
+            await next.Invoke(context);
+        }
+    }
+}

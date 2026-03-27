@@ -173,4 +173,31 @@ ASP.NET Core 7.0 and later includes built-in rate limiting middleware.
 
 ---
 
+### Observability and Centralized Logging
+
+Observability is essential for understanding what happens inside your API Gateway. Without proper logging and tracing, debugging issues in a distributed system becomes pretty hard.
+
+YARP integrates seamlessly with ASP.NET Core's logging infrastructure and OpenTelemetry for distributed tracing.
+
+For structured logging, install Serilog:
+
+```
+dotnet add package Serilog.AspNetCore
+dotnet add package Serilog.Sinks.Seq
+
+```
+
+OpenTelemetry provides distributed tracing, metrics, and logs. Install the required packages:
+
+```
+dotnet add package OpenTelemetry.Exporter.OpenTelemetryProtocol
+dotnet add package OpenTelemetry.Extensions.Hosting
+dotnet add package OpenTelemetry.Instrumentation.AspNetCore
+dotnet add package OpenTelemetry.Instrumentation.Http
+dotnet add package OpenTelemetry.Instrumentation.Runtime
+
+```
+
+---
+
 [Source](https://antondevtips.com/blog/yarp-as-api-gateway-in-dotnet?utm_campaign=YARP+as+API+Gateway+in+.NET%3A+7+Real-World+Scenarios+You+Should+Know+-+20901572&utm_medium=email&utm_source=convertkit#centralized-authentication-and-authorization)
